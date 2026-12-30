@@ -23,7 +23,7 @@
 این پروژه به عنوان پروژه پایانی درس **مبانی بازی‌سازی (Game Design Fundamentals)** توسعه داده شده و شامل نسخه‌ی توسعه‌یافته با مودهای جدید، سیستم تیونینگ، ویدیوهای سینماتیک و داشبورد فرماندهی سه‌ستونه است.
 
 > [!NOTE]
-> This repository contains the **latest, expanded edition** (including `expanded-modes.js`, `arena-modes.js`, `cinematics.js`, tuning system, and mode stingers). An earlier pre-expansion snapshot lives at [`rasoolostovari/bazi`](https://github.com/rasoolostovari/bazi).
+> This repository contains the **latest, expanded edition** (including `expanded-modes.js`, `arena-modes.js`, `cinematics.js`, tuning system, and mode stingers).
 
 ---
 
