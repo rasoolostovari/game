@@ -1,74 +1,135 @@
-# 🏎️ Neon Highway: Cyber Speed (بزرگراه نئونی)
-> **پروژه پایانی درس مبانی بازی‌سازی (Game Design Fundamentals)**  
-> **سبک:** Arcade Endless Highway Racer / Cyberpunk Time-Bending Action  
-> **موتور بازی:** HTML5 Canvas API اختصاصی (بدون فریم‌ورک‌های آماده)  
-> **نرخ فریم هدف:** ۶۰ الی ۱۲۰ فریم بر ثانیه پایدار (High-Refresh Desktop Rasterization)  
+<div align="center">
+
+# 🏎️ SHABGARD: Neon Highway (بزرگراه نئونی)
+
+**Cyberpunk Arcade Highway Racer on a Custom 60–120 FPS HTML5 Canvas Engine**
+
+*بازی اتومبیل‌رانی آرکید سایبرپانک با موتور گرافیکی اختصاصی بدون فریم‌ورک، اتساع زمان، هک EMP، داشبورد تله‌متری و خروجی دسکتاپ/PWA*
+
+![HTML5 Canvas](https://img.shields.io/badge/Engine-Custom_HTML5_Canvas-e34f26?style=flat-square&logo=html5&logoColor=white)
+![JavaScript](https://img.shields.io/badge/Code-Vanilla_ES6+-f7df1e?style=flat-square&logo=javascript&logoColor=black)
+![Electron](https://img.shields.io/badge/Desktop-Electron_44_%2B_C%23_Launcher-47848f?style=flat-square&logo=electron&logoColor=white)
+![PWA](https://img.shields.io/badge/Web-PWA_Ready-5a0fc8?style=flat-square&logo=pwa&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)
+
+</div>
 
 ---
 
-## 👥 اعضای تیم توسعه و سمت‌های تخصصی (Development Team)
+## 📖 Overview | معرفی پروژه
 
-| ردیف | نام و نام خانوادگی | سمت تخصصی در تیم | حوزه تمرکز و ماژول‌ها |
+**SHABGARD: Neon Highway (گشت شبانه / بزرگراه نئونی)** is a cyberpunk arcade highway racer developed from scratch using a custom **HTML5 Canvas API** engine (no external game framework), targeting **60–120 FPS** desktop rasterization. It runs directly in modern browsers as a **PWA**, or on Windows via the **C# launcher (`NeonHighway.exe`)** and **Electron** packaging.
+
+این پروژه به عنوان پروژه پایانی درس **مبانی بازی‌سازی (Game Design Fundamentals)** توسعه داده شده و شامل نسخه‌ی توسعه‌یافته با مودهای جدید، سیستم تیونینگ، ویدیوهای سینماتیک و داشبورد فرماندهی سه‌ستونه است.
+
+> [!NOTE]
+> This repository contains the **latest, expanded edition** (including `expanded-modes.js`, `arena-modes.js`, `cinematics.js`, tuning system, and mode stingers). An earlier pre-expansion snapshot lives at [`rasoolostovari/bazi`](https://github.com/rasoolostovari/bazi).
+
+---
+
+## 🚀 Key Features | ویژگی‌های شاخص
+
+- **Cyber Abilities (قابلیت‌های سایبری):**
+  - **Bullet-Time Slowmo (`SHIFT`)**: Slows world time to 35% while preserving 72% steering responsiveness for tight overtakes.
+  - **Cyber EMP Pulse (`E`)**: Releases a neon shockwave that pushes nearby traffic aside and disables police interceptors for 4.5 seconds.
+- **Expanded Game Modes, Arena & Tuning (`js/expanded-modes.js`, `js/arena-modes.js`, `js/serious-mode.js`)**: Multiple gameplay modes, serious/arena challenges, and vehicle tuning options.
+- **Cinematics & Mode Stingers (`js/cinematics.js`)**: Widescreen intro/outro video player and NFS Most Wanted–style mode stingers.
+- **3-Column Command Dashboard & Cockpit Telemetry**: Analog tachometer (0–8500 RPM, 7-speed gear indicator), live navigation radar, lateral G-Force meter, and active mission tracker.
+- **Anti-Overlap Traffic AI & Police Flanking (`js/traffic.js`)**: Elastic repulsion pass preventing overlapping vehicles, plus tactical flanking police AI at higher Heat levels.
+- **Procedural Web Audio Synthesizer (`js/audio.js`)**: Real-time 124 BPM synthwave soundtrack in D minor and RPM-synced sawtooth engine synthesis without heavy MP3 assets.
+- **Dynamic Weather & Atmosphere**: Cyber Night, Rain (wet asphalt & reflections), and Sunset palettes.
+- **Cross-Surface Delivery**: Play via browser/PWA (`manifest.json`, `sw.js`), `Play-Game.bat`, C# native launcher (`Launcher.cs` / `NeonHighway.exe`), or Electron (`electron-main.js`).
+
+---
+
+## 👥 Development Team | اعضای تیم توسعه
+
+| # | Name | Role | Focus & Modules |
 | :---: | :--- | :--- | :--- |
-| **۱** | **رسول استواری** | مدیر فنی و معمار سیستم (Lead Engine Architect) | معماری گیم‌لوپ، مدیریت وضعیت‌ها، سیستم اسلوموشن و هک EMP، یکپارچه‌سازی و تست (`game.js`, `index.html`) |
-| **۲** | **احسان کاظمی** | مهندس فیزیک و استقرار دسکتاپ (Physics & Desktop Engineer) | فیزیک خودرو، شتاب و ترمز، کنترل‌های دسکتاپ، لانچر C# و بسته‌بندی Electron (`Launcher.cs`, `package.json`) |
-| **۳** | **مریم ناظم‌سادات** | توسعه‌دهنده گرافیک رویه‌ای و ذرات (Graphics, Shaders & VFX) | رندرینگ نئون، سایه‌ها، ذرات دود و باران، شوک‌ویو EMP، و طراحی استایل شیشه‌ای (`particles.js`, `cars.js`, `style.css`) |
-| **۴** | **هانیه کاویانی** | مهندس هوش مصنوعی، صوت و گیمیفیکیشن (AI, Audio & Gameplay) | هوش مصنوعی ترافیک با فیزیک ضدتداخل، تعقیب محاصره‌ای پلیس، سنتز صوتی وب‌آدیو و سیستم ماموریت‌ها (`traffic.js`, `audio.js`, `missions.js`) |
+| 1 | **Rasool Ostovari (رسول استواری)** | Lead Engine Architect | Game loop architecture, state management, slowmo & EMP systems, integration & testing (`game.js`, `index.html`) |
+| 2 | **Ehsan Kazemi (احسان کاظمی)** | Physics & Desktop Engineer | Vehicle physics, acceleration/braking, desktop controls, C# launcher & Electron packaging (`Launcher.cs`, `package.json`) |
+| 3 | **Maryam Nazemsadat (مریم ناظم‌سادات)** | Graphics, Shaders & VFX | Neon rendering, shadows, smoke/rain particles, EMP shockwaves & glassmorphism UI (`particles.js`, `cars.js`, `css/`) |
+| 4 | **Haniyeh Kaviani (هانیه کاویانی)** | AI, Audio & Gameplay Engineer | Anti-overlap traffic AI, police pursuit flanking, Web Audio synth & mission system (`traffic.js`, `audio.js`, `missions.js`) |
 
 ---
 
-## 🚀 ویژگی‌های شاخص و نوآوری‌های بازی (Key Features)
+## 🎮 Controls | کلیدهای کنترل
 
-1. **مکانیک‌های نوآورانه سایبری (Cyber Abilities):**
-   * **اتساع زمان ماتریسی (Bullet-Time Slowmo):** با کلید `[SHIFT]` زمان بازی به ۳۵٪ افت می‌کند ولی چابکی فرمان بازیکن با نسبت ۷۲٪ حفظ می‌شود تا لایی‌کشی‌های ناممکن ممکن شود.
-   * **هک مسیر و پالس الکترومغناطیسی (Cyber EMP):** با کلید `[E]` پالس نئونی شلیک می‌شود؛ خودروهای ترافیک کنار زده شده و خودروهای پلیس برای ۴.۵ ثانیه فلج می‌شوند.
-2. **داشبورد تله‌متری کابین دسکتاپ (Cockpit Telemetry Hub):**
-   * **سمت چپ:** تاخومتر آنالوگ (۰ تا ۸۵۰۰ RPM با محدوده قرمز ۷۵۰۰+) و نشانگر دنده فعال گیربکس (GEAR 1 تا 7).
-   * **سمت راست:** رادار ناوبری زنده ماهواره‌ای مسیر پیش‌رو، سنسور شتاب جانبی (G-Force Meter) و ردیاب مأموریت فعال.
-3. **هوش مصنوعی هوشمند ترافیک با فیزیک ضدتداخل (Anti-Overlap Physics Pass):**
-   * حذف کامل باگ فرو رفتن ماشین‌ها در همدیگر با بهره‌گیری از پاس دافعه الاستیک دوطرفه و حفظ فاصله ایمن ۲۴۰ پیکسلی.
-   * هوش تعقیب تاکتیکی پلیس (Flanking AI) با محاصره دوجانبه از چپ و راست در سطوح خطر (Heat) بالا.
-4. **سنتز زنده صوتی رویه‌ای (Web Audio API Synthesizer):**
-   * موسیقی رترو سینث‌ویو ۱۲۴ BPM در گام ر مینور به روش سنتز نوسان‌سازها (کیک ساب‌بیس، اسنیر، های‌هت و بیس غلتان) بدون نیاز به فایل‌های سنگین MP3.
-   * شبیه‌ساز دور موتور دندانه‌اره‌ای متغیر بین ۴۵ تا ۲۸۰ هرتز همگام با دنده‌ها و پیچ گاز.
-5. **سیستم شرایط جوی و اتمسفر (Dynamic Atmosphere):**
-   * شب نئونی (Cyber Night)، هوای بارانی با آسفالت خیس و چاله‌های آب (Rain)، و غروب آفتاب (Sunset).
-
----
-
-## 🎮 کلیدهای کنترل نسخه ویندوز دسکتاپ (Keyboard Controls)
-
-| کلید کیبورد | عملکرد |
+| Key | Action |
 | :---: | :--- |
-| <kbd>W</kbd> یا <kbd>▲</kbd> | گاز و شتاب‌گیری خطی |
-| <kbd>S</kbd> یا <kbd>▼</kbd> | ترمز شدید هیدرولیک همراه با دود تایر |
-| <kbd>A</kbd> / <kbd>D</kbd> یا <kbd>◄</kbd> / <kbd>►</kbd> | هدایت عرضی خودرو به چپ و راست |
-| <kbd>SPACE</kbd> | تزریق نیتروژن مایع (بوست ناگهانی سرعت) |
-| <kbd>SHIFT</kbd> | اتساع زمان اسلوموشن ماتریسی |
-| <kbd>E</kbd> | شلیک پالس هک مسیر و بمب EMP |
-| <kbd>C</kbd> | تغییر زاویه دید دوربین (۲ بعدی، ۳ بعدی و اول‌شخص) |
-| <kbd>H</kbd> | بوق زدن (وادار کردن ترافیک جلویی به تغییر لاین) |
-| <kbd>P</kbd> یا <kbd>ESC</kbd> | توقف موقت بازی (Pause) |
-| <kbd>M</kbd> | قطع و وصل سریع صدا و موسیقی |
+| <kbd>W</kbd> / <kbd>▲</kbd> | Accelerate |
+| <kbd>S</kbd> / <kbd>▼</kbd> | Brake |
+| <kbd>A</kbd> / <kbd>D</kbd> or <kbd>◄</kbd> / <kbd>►</kbd> | Steer left / right |
+| <kbd>SPACE</kbd> | Nitro boost |
+| <kbd>SHIFT</kbd> | Bullet-Time Slowmo |
+| <kbd>E</kbd> | Cyber EMP pulse |
+| <kbd>C</kbd> | Switch camera (2D / 3D / First-Person) |
+| <kbd>H</kbd> | Horn (prompt traffic ahead to change lane) |
+| <kbd>P</kbd> / <kbd>ESC</kbd> | Pause |
+| <kbd>M</kbd> | Toggle audio / music |
 
 ---
 
-## 💻 نحوه اجرای بازی (How to Run)
+## 📁 Project Structure
 
-### روش اول: اجرای مستقیم در مرورگر (بدون نیاز به نصب هیچ پیش‌نیازی)
-1. مخزن را دانلود یا کلون کنید.
-2. روی فایل `index.html` دو بار کلیک کنید تا بازی در مرورگر مدرن (Chrome, Edge, Brave, Firefox) با نرخ ۶۰ فریم اجرا شود.
-3. یا فایل `Play-Game.bat` را اجرا نمایید.
+```text
+game/
+├── index.html                  # Main 3-column command dashboard & game canvas
+├── gdd.html / presentation.html# Interactive HTML GDD & presentation decks
+├── js/
+│   ├── game.js                 # Core game loop & state management
+│   ├── cars.js                 # Vehicle rendering & definitions
+│   ├── traffic.js              # Anti-overlap traffic & flanking police AI
+│   ├── particles.js            # Neon VFX, rain, smoke & EMP shockwaves
+│   ├── audio.js                # Procedural Web Audio synthwave & engine sound
+│   ├── missions.js             # Mission & progression system
+│   ├── serious-mode.js         # Serious gameplay mode
+│   ├── expanded-modes.js       # Expanded game modes & tuning system
+│   ├── arena-modes.js          # Arena challenge modes
+│   ├── cinematics.js           # Intro/outro cinematics & mode stingers
+│   └── sim-utils.js            # Simulation math & utilities
+├── css/                        # Glassmorphism & responsive styles
+├── assets/ / public/ / src/    # Media, cover art & runtime assets
+├── docs/screenshots/           # Version screenshots
+├── server.js                   # Local HTTP server
+├── electron-main.js            # Electron desktop entry point
+├── Launcher.cs / NeonHighway.exe # Windows C# launcher
+├── server.test.js / sim-utils.test.js # Node built-in test suites
+├── manifest.json / sw.js       # PWA manifest & service worker
+└── GDD_Neon_Highway.* / PROJECT_REPORT.md / SPRINT2_ROADMAP.* # Project docs
+```
 
-### روش دوم: بیلد دسکتاپ با Electron
+---
+
+## 💻 Getting Started | نحوه اجرا
+
+### Option 1 — Local Server (Recommended)
 ```bash
 npm install
 npm start
 ```
 
+### Option 2 — Direct Browser / Windows Launcher
+- Open `index.html` in a modern browser (Chrome, Edge, Brave, Firefox), **or** run `Play-Game.bat` / `NeonHighway.exe`.
+
+### Checks, Tests & Desktop Packaging
+```bash
+npm test      # Run server.test.js & sim-utils.test.js via node --test
+npm run lint  # Syntax check across all JS engine modules
+npm run pack  # Package Windows x64 Electron executable to dist/
+```
+
 ---
 
-## 📄 مستندات کامل پروژه
-* **سند جامع طراحی بازی (GDD):** فایل [GDD_Neon_Highway.md](GDD_Neon_Highway.md) و نسخه Word [GDD_Neon_Highway.docx](GDD_Neon_Highway.docx)
-* **گزارش پروژه پایانی:** فایل [PROJECT_REPORT.md](PROJECT_REPORT.md)
-* **نقشه راه و ارزیابی اسپرینت ۲:** فایل [SPRINT2_ROADMAP.md](SPRINT2_ROADMAP.md) و نسخه PDF [SPRINT2_ROADMAP.pdf](SPRINT2_ROADMAP.pdf)
+## 📄 Project Documentation
+
+- **Game Design Document (GDD):** [GDD_Neon_Highway.md](GDD_Neon_Highway.md) · [GDD_SHABGARD_Neon_Highway.pdf](GDD_SHABGARD_Neon_Highway.pdf) · [GDD_Neon_Highway.docx](GDD_Neon_Highway.docx)
+- **Final Project Report:** [PROJECT_REPORT.md](PROJECT_REPORT.md)
+- **Sprint 2 & Team Roadmaps:** [SPRINT2_ROADMAP.md](SPRINT2_ROADMAP.md) · [TEAM_ROADMAP.md](TEAM_ROADMAP.md)
+- **Presentations:** [PRESENTATION_15MIN.md](PRESENTATION_15MIN.md) · [Presentation_20min_SHABGARD.pdf](Presentation_20min_SHABGARD.pdf)
+
+---
+
+## License
+
+MIT — declared in `package.json`. Authors: Rasool Ostovari, Ehsan Kazemi, Maryam Nazemsadat, Haniyeh Kaviani.
